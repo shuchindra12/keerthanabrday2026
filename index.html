@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday Keerthana!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating hearts and music notes */
+        .floating {
+            position: fixed;
+            font-size: 20px;
+            animation: float 10s infinite ease-in-out;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Password Screen */
+        #passwordScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s;
+        }
+
+        .password-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .password-box h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .password-box input {
+            padding: 15px 25px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            text-align: center;
+            margin: 10px 0;
+            width: 250px;
+            text-transform: uppercase;
+        }
+
+        .password-box button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .password-box button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(245,87,108,0.4);
+        }
+
+        .hint {
+            margin-top: 15px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        #mainContent {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Photo Section */
+        .photo-container {
+            text-align: center;
+            position: relative;
+        }
+
+        .photo-glow {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            animation: goldenGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes goldenGlow {
+            0%, 100% { box-shadow: 0 0 30px #ffd700, 0 0 60px #ffed4e, 0 0 90px #fff; }
+            50% { box-shadow: 0 0 50px #ffd700, 0 0 100px #ffed4e, 0 0 150px #fff; }
+        }
+
+        .photo-glow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.8);
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            text-align: center;
+            margin: 30px 0 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* Age Counter */
+        .age-counter {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .time-box {
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .time-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            display: block;
+        }
+
+        .time-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* USN Humor */
+        .usn-joke {
+            background: linear-gradient(135deg, rgba(255,215,0,0.3) 0%, rgba(255,237,78,0.3) 100%);
+            border-left: 5px solid #ffd700;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        /* Personal Message */
+        .personal-msg {
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Languages Grid */
+        .lang-section h3 {
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .lang-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            transition: transform 0.3s, background 0.3s;
+            cursor: pointer;
+        }
+
+        .lang-item:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .lang-name {
+            font-weight: 600;
+            color: #ffd700;
+        }
+
+        .lang-pronounce {
+            font-size: 0.8em;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        /* Braille */
+        .braille-section {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .braille-text {
+            font-size: 2em;
+            letter-spacing: 5px;
+            margin: 15px 0;
+        }
+
+        /* Music Player Card */
+        .music-card {
+            background: linear-gradient(135deg, rgba(255,105,180,0.3) 0%, rgba(255,215,0,0.3) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin: 20px 0;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .music-card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .play-song-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+        }
+
+        .play-song-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255,107,107,0.6);
+        }
+
+        .play-song-btn.playing {
+            background: linear-gradient(135deg, #48dbfb 0%, #0abde3 100%);
+        }
+
+        .music-status {
+            margin-top: 10px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Reconnect Button */
+        .reconnect-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .reconnect-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(79,172,254,0.4);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .title { font-size: 2.5em; }
+            .photo-glow { width: 200px; height: 200px; }
+            .time-number { font-size: 1.8em; }
+            .lang-grid { grid-template-columns: 1fr; }
+            .password-box { padding: 25px; margin: 20px; }
+            .play-song-btn { padding: 12px 30px; font-size: 1em; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div id="floatingContainer"></div>
+
+    <!-- Password Screen -->
+    <div id="passwordScreen">
+        <div class="password-box">
+            <h2>🔐 Enter Password</h2>
+            <input type="text" id="passwordInput" placeholder="Enter password..." autocomplete="off">
+            <br>
+            <button onclick="checkPassword()">Unlock 🎂</button>
+            <p class="hint">💡 Hint: That unique ID from your engineering days... starts with 4MC</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent">
+        <div class="container">
+            <!-- Photo Section -->
+            <div class="glass-card photo-container">
+                <div class="photo-glow">
+                    <img src="https://lh3.googleusercontent.com/d/1-aouJoFOx_7NTWetD2SlynnWZlX8_fh-" alt="Keerthana" onerror="this.src='https://via.placeholder.com/280/FFD700/FFFFFF?text=✨'">
+                </div>
+                <h1 class="title">Happy Birthday Keerthana! 🎂</h1>
+                <p class="subtitle">Celebrating 22 years of wonderful you ✨</p>
+            </div>
+
+            <!-- Music Player Card -->
+            <div class="music-card">
+                <h3>🎵 A Song For You</h3>
+                <button class="play-song-btn" id="playBtn" onclick="toggleMusic()">
+                    <span id="playIcon">▶️</span>
+                    <span id="playText">Play Your Song</span>
+                </button>
+                <p class="music-status" id="musicStatus">Click to play something special...</p>
+            </div>
+
+            <!-- Age Counter -->
+            <div class="glass-card">
+                <h3 style="text-align:center; font-family:'Dancing Script',cursive; font-size:1.8em; margin-bottom:20px;">⏰ Time Since June 18, 2004</h3>
+                <div class="age-counter" id="ageCounter">
+                    <div class="time-box">
+                        <span class="time-number" id="years">22</span>
+                        <span class="time-label">Years</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="days">0</span>
+                        <span class="time-label">Days</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="hours">0</span>
+                        <span class="time-label">Hours</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="minutes">0</span>
+                        <span class="time-label">Minutes</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="seconds">0</span>
+                        <span class="time-label">Seconds</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-number" id="milliseconds">0</span>
+                        <span class="time-label">Milliseconds</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USN Joke -->
+            <div class="usn-joke">
+                <strong>📚 Engineering Flashback:</strong> USN 4MC23EC045 - The legendary roll call number! Some things (and some people) you never forget, even after 6 months of silence... 😄
+            </div>
+
+            <!-- Personal Message -->
+            <div class="glass-card">
+                <div class="personal-msg">
+                    <p>Hey Keerthana... 👋</p>
+                    <p>It's been about 6 months since we last talked properly. Life got busy, things changed, but that doesn't mean you stopped mattering.</p>
+                    <p>I made this for you because 22 feels like a milestone worth celebrating - even if from a distance.</p>
+                    <p>Hope this brings a smile. Happy Birthday! 🎉</p>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="glass-card lang-section">
+                <h3>🌍 Happy Birthday in 100+ Languages</h3>
+                <div class="lang-grid" id="langGrid"></div>
+            </div>
+
+            <!-- Braille -->
+            <div class="braille-section">
+                <p>♿ Accessible Version</p>
+                <p class="braille-text">⠓⠁⠏⠏⠽⠀⠃⠊⠗⠞⠓⠙⠁⠽</p>
+                <p>Happy Birthday in Braille</p>
+            </div>
+
+            <!-- Reconnect Button -->
+            <button class="reconnect-btn" onclick="reconnect()">
+                💬 Let's Talk Again
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="https://lh3.googleusercontent.com/d/1f_8-DiOg6STURXlZHhurU8jpJGvfZi0R" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Password Protection - ONLY 4MC23EC045
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value.toUpperCase().trim();
+
+            if (input === '4MC23EC045') {
+                document.getElementById('passwordScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('passwordScreen').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                    setTimeout(() => {
+                        document.getElementById('mainContent').style.opacity = '1';
+                    }, 100);
+                }, 500);
+            } else {
+                alert('❌ Wrong password! Hint: That unique ID from your engineering days...');
+            }
+        }
+
+        // Enter key for password
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        // Age Counter
+        function updateAge() {
+            const birthDate = new Date('2004-06-18T00:00:00');
+            const now = new Date();
+            const diff = now - birthDate;
+
+            const years = Math.floor(diff / (365.25 * 24 * 60 * 60 * 1000));
+            const days = Math.floor(diff / (24 * 60 * 60 * 1000)) % 365;
+            const hours = Math.floor(diff / (60 * 60 * 1000)) % 24;
+            const minutes = Math.floor(diff / (60 * 1000)) % 60;
+            const seconds = Math.floor(diff / 1000) % 60;
+            const milliseconds = diff % 1000;
+
+            document.getElementById('years').textContent = years;
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+            document.getElementById('milliseconds').textContent = milliseconds.toString().padStart(3, '0');
+        }
+
+        setInterval(updateAge, 1);
+        updateAge();
+
+        // Languages Data
+        const languages = [
+            {name: 'English', text: 'Happy Birthday', flag: '🇬🇧', pronounce: 'Hap-ee Burth-day'},
+            {name: 'Hindi', text: 'जन्मदिन मुबारक', flag: '🇮🇳', pronounce: 'Janam-din Mubarak'},
+            {name: 'Tamil', text: 'பிறந்தநாள் வாழ்த்துக்கள்', flag: '🇮🇳', pronounce: 'Pirandha-naal Vaazhthukkal'},
+            {name: 'Telugu', text: 'పుట్టినరోజు శుభాకాంక్షలు', flag: '🇮🇳', pronounce: 'Puttina-roju Shubhakankshalu'},
+            {name: 'Kannada', text: 'ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು', flag: '🇮🇳', pronounce: 'Huttu-habbada Shubhashayagalu'},
+            {name: 'Malayalam', text: 'ജന്മദിനാശംസകൾ', flag: '🇮🇳', pronounce: 'Janma-dinaashamsakal'},
+            {name: 'Spanish', text: 'Feliz Cumpleaños', flag: '🇪🇸', pronounce: 'Fe-leeth Koom-plea-nos'},
+            {name: 'French', text: 'Joyeux Anniversaire', flag: '🇫🇷', pronounce: 'Zhwa-yeuh An-nee-ver-sair'},
+            {name: 'German', text: 'Alles Gute zum Geburtstag', flag: '🇩🇪', pronounce: 'Al-les Goo-te tsoom Ge-burts-tag'},
+            {name: 'Italian', text: 'Buon Compleanno', flag: '🇮🇹', pronounce: 'Bwon Kom-ple-an-no'},
+            {name: 'Portuguese', text: 'Feliz Aniversário', flag: '🇵🇹', pronounce: 'Fe-leeth A-nee-ver-sa-ree-o'},
+            {name: 'Russian', text: 'С Днём Рождения', flag: '🇷🇺', pronounce: 'S Dnyom Razh-den-ee-ya'},
+            {name: 'Chinese', text: '生日快乐', flag: '🇨🇳', pronounce: 'Sheng-ri Kuai-le'},
+            {name: 'Japanese', text: 'お誕生日おめでとう', flag: '🇯🇵', pronounce: 'O-tan-jo-bi O-me-de-to'},
+            {name: 'Korean', text: '생일 축하합니다', flag: '🇰🇷', pronounce: 'Saeng-il Chu-ka-ham-ni-da'},
+            {name: 'Arabic', text: 'عيد ميلاد سعيد', flag: '🇸🇦', pronounce: 'Eeed Mee-lad Sa-eed'},
+            {name: 'Hebrew', text: 'יום הולדת שמח', flag: '🇮🇱', pronounce: 'Yom Hu-ledet Same-ach'},
+            {name: 'Greek', text: 'Χρόνια Πολλά', flag: '🇬🇷', pronounce: 'Hro-nee-a Po-la'},
+            {name: 'Turkish', text: 'Doğum Günün Kutlu Olsun', flag: '🇹🇷', pronounce: 'Do-um Goo-noon Koot-lo Ol-soon'},
+            {name: 'Dutch', text: 'Gefeliciteerd', flag: '🇳🇱', pronounce: 'Khe-fe-lee-tee-reerd'},
+            {name: 'Swedish', text: 'Grattis på Födelsedagen', flag: '🇸🇪', pronounce: 'Gra-tees Po Fur-del-se-da-gen'},
+            {name: 'Polish', text: 'Wszystkiego Najlepszego', flag: '🇵🇱', pronounce: 'Vshist-kie-go Nay-lep-she-go'},
+            {name: 'Thai', text: 'สุขสันต์วันเกิด', flag: '🇹🇭', pronounce: 'Sook-san Wan-kerd'},
+            {name: 'Vietnamese', text: 'Chúc Mừng Sinh Nhật', flag: '🇻🇳', pronounce: 'Chook Mung Sing Nyat'},
+            {name: 'Indonesian', text: 'Selamat Ulang Tahun', flag: '🇮🇩', pronounce: 'Se-la-mat Oo-lang Ta-hoon'},
+            {name: 'Swahili', text: 'Heri ya Kuzaliwa', flag: '🇹🇿', pronounce: 'He-ree ya Koo-za-lee-wa'},
+            {name: 'Zulu', text: 'Usuku Olumnandi Lokuzalwa', flag: '🇿🇦', pronounce: 'Oo-soo-koo O-loo-mnan-dee Lo-koo-zal-wa'},
+            {name: 'Xhosa', text: 'Usuku Lokuzalwa Oluhle', flag: '🇿🇦', pronounce: 'Oo-soo-koo Lo-koo-zal-wa O-loo-hle'},
+            {name: 'Afrikaans', text: 'Gelukkige Verjaarsdag', flag: '🇿🇦', pronounce: 'Khe-luk-ki-ge Ver-yaars-dach'},
+            {name: 'Amharic', text: 'መልካም ልደት', flag: '🇪🇹', pronounce: 'Mel-kam Lidet'},
+            {name: 'Yoruba', text: 'Ẹ ku Ojo Ibi', flag: '🇳🇬', pronounce: 'Eh koo O-jo Ee-bee'},
+            {name: 'Igbo', text: 'Ị nwere ụbọchị ọmụmụ', flag: '🇳🇬', pronounce: 'Ee nweh-reh Oo-bo-chi O-mu-mu'},
+            {name: 'Hausa', text: 'Barka da Ranar Haihuwa', flag: '🇳🇬', pronounce: 'Bar-ka da Ra-nar Hai-hu-wa'},
+            {name: 'Somali', text: 'Dhalasho Wacan', flag: '🇸🇴', pronounce: 'Dha-lasho Wa-can'},
+            {name: 'Malagasy', text: 'Tratry ny Tsingerinandro nahaterahana', flag: '🇲🇬', pronounce: 'Tra-tree nee Tseeng-ree-nan-dro Na-ha-te-ra-ha-na'},
+            {name: 'Hawaiian', text: 'Hauʻoli Lā Hānau', flag: '🇺🇸', pronounce: 'How-oh-lee La Ha-now'},
+            {name: 'Maori', text: 'Rā Whānau ki a koe', flag: '🇳🇿', pronounce: 'Ra Fa-now Kee A Ko-e'},
+            {name: 'Samoan', text: 'Manuia le Aso Fanau', flag: '🇼🇸', pronounce: 'Ma-nu-ee-a le A-so Fa-now'},
+            {name: 'Fijian', text: 'Marau na Siga ni Sucu', flag: '🇫🇯', pronounce: 'Ma-raow na See-ga nee Soo-thoo'},
+            {name: 'Tongan', text: "Ma'u ha'ele ki ha'ofisi", flag: '🇹🇴', pronounce: 'Ma-oo Ha-eh-leh Kee Ha-o-fee-see'},
+            {name: 'Tahitian', text: 'Ia Ora na i to oe Mahana Fanaura', flag: '🇵🇫', pronounce: 'Ee-a O-ra Na Ee To O-e Ma-ha-na Fa-naoo-ra'},
+            {name: 'Irish', text: 'Lá Breithe Shona Duit', flag: '🇮🇪', pronounce: 'Law Breh-heh Ho-na Dwitch'},
+            {name: 'Scottish Gaelic', text: 'Co-là-breith math', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', pronounce: 'Ko-la-breh Ma'},
+            {name: 'Welsh', text: 'Penblwydd Hapus', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', pronounce: 'Pen-blooth Ha-pis'},
+            {name: 'Czech', text: 'Všechno Nejlepší k Narozeninám', flag: '🇨🇿', pronounce: 'Vshekh-no Nay-lep-shee K Na-ro-zen-ee-nam'},
+            {name: 'Hungarian', text: 'Boldog Születésnapot', flag: '🇭🇺', pronounce: 'Bol-dog Soo-le-tesh-na-pot'},
+            {name: 'Romanian', text: 'La Mulți Ani', flag: '🇷🇴', pronounce: 'La Mool-tzee Anee'},
+            {name: 'Bulgarian', text: 'Честит Рожден Ден', flag: '🇧🇬', pronounce: 'Ches-teet Rozh-den Den'},
+            {name: 'Serbian', text: 'Срећан Рођендан', flag: '🇷🇸', pronounce: 'Sre-chan Roy-den-dan'},
+            {name: 'Croatian', text: 'Sretan Rođendan', flag: '🇭🇷', pronounce: 'Sre-tan Roy-den-dan'},
+            {name: 'Slovenian', text: 'Vse Najboljše', flag: '🇸🇮', pronounce: 'Vse Nay-bol-she'},
+            {name: 'Slovak', text: 'Všetko Najlepšie', flag: '🇸🇰', pronounce: 'Vshetko Nay-lep-shee-eh'},
+            {name: 'Lithuanian', text: 'Su Gimtadieniu', flag: '🇱🇹', pronounce: 'Soo Gim-ta-dyen-ee-oo'},
+            {name: 'Latvian', text: 'Daudz Laimes Dzimšanas Dienā', flag: '🇱🇻', pronounce: 'Dowts Lai-mes Dzim-sha-nas Dee-na'},
+            {name: 'Estonian', text: 'Palju Õnne Sünnipäevaks', flag: '🇪🇪', pronounce: 'Pal-yoo Un-neh Sur-ni-pay-vaks'},
+            {name: 'Finnish', text: 'Hyvää Syntymäpäivää', flag: '🇫🇮', pronounce: 'Hu-vaa Sun-tu-ma-pay-va'},
+            {name: 'Norwegian', text: 'Gratulerer med Dagen', flag: '🇳🇴', pronounce: 'Gra-too-leh-reh meh Da-gen'},
+            {name: 'Danish', text: 'Tillykke med Fødselsdagen', flag: '🇩🇰', pronounce: 'Til-lu-ke meh Fur-sels-da-yen'},
+            {name: 'Icelandic', text: 'Til Hamingju með Afmælið', flag: '🇮🇸', pronounce: 'Til Ha-ming-yu meth Av-may-lith'},
+            {name: 'Maltese', text: 'Happy Birthday', flag: '🇲🇹', pronounce: 'Hap-ee Burth-day'},
+            {name: 'Albanian', text: 'Gëzuar Ditëlindjen', flag: '🇦🇱', pronounce: 'Ge-zoo-ar Dee-tuh-lin-jen'},
+            {name: 'Bosnian', text: 'Sretan Rođendan', flag: '🇧🇦', pronounce: 'Sre-tan Roy-den-dan'},
+            {name: 'Macedonian', text: 'Среќен Роденден', flag: '🇲🇰', pronounce: 'Sre-kjen Ro-den-den'},
+            {name: 'Montenegrin', text: 'Sretan Rođendan', flag: '🇲🇪', pronounce: 'Sre-tan Roy-den-dan'},
+            {name: 'Belarusian', text: 'З Днём Нараджэння', flag: '🇧🇾', pronounce: 'Z Dnyom Na-rad-zhen-nya'},
+            {name: 'Ukrainian', text: 'З Днем Народження', flag: '🇺🇦', pronounce: 'Z Dnem Na-rod-zhen-nya'},
+            {name: 'Georgian', text: 'გილოცავ დაბადების დღეს', flag: '🇬🇪', pronounce: 'Gee-lo-tsav Da-ba-de-bis Dges'},
+            {name: 'Armenian', text: 'Ծնունդդ շնորհավոր', flag: '🇦🇲', pronounce: 'Tso-noont Shno-ro-ha-vor'},
+            {name: 'Azerbaijani', text: 'Ad Günün Mübarək', flag: '🇦🇿', pronounce: 'Ad Goo-noon Moo-ba-rek'},
+            {name: 'Kazakh', text: 'Туған күнің құтты болсын', flag: '🇰🇿', pronounce: 'Too-ghan Koo-ning Koot-tee Bol-sin'},
+            {name: 'Uzbek', text: 'Tug'ilgan Kuning Muborak', flag: '🇺🇿', pronounce: 'Toog-ee-lan Koo-ning Moo-bo-rak'},
+            {name: 'Kyrgyz', text: 'Туулган күнүң менен', flag: '🇰🇬', pronounce: 'Too-ool-gan Koo-noong Meh-nen'},
+            {name: 'Tajik', text: 'Зодрӯз муборак', flag: '🇹🇯', pronounce: 'Zod-rooz Moo-bo-rak'},
+            {name: 'Turkmen', text: 'Doglan Günüň Bilen', flag: '🇹🇲', pronounce: 'Dog-lan Goo-noong Bee-len'},
+            {name: 'Mongolian', text: 'Төрсөн өдрийн мэнд', flag: '🇲🇳', pronounce: 'Tur-sun Ud-reeng Mend'},
+            {name: 'Nepali', text: 'जन्मदिनको शुभकामना', flag: '🇳🇵', pronounce: 'Jan-ma-din-ko Shub-ha-ka-ma-na'},
+            {name: 'Bengali', text: 'শুভ জন্মদিন', flag: '🇧🇩', pronounce: 'Shub-ho Jon-mo-din'},
+            {name: 'Sinhala', text: 'සුභ උපන්දිනයක්', flag: '🇱🇰', pronounce: 'Sub-ha Oo-pan-di-na-yak'},
+            {name: 'Burmese', text: 'ပျော်ရွင်စရာမွေးနေ့', flag: '🇲🇲', pronounce: 'Pyaw-rwin-sa-ra Mway-nay'},
+            {name: 'Khmer', text: 'រីករាយថ្ងៃកំណើត', flag: '🇰🇭', pronounce: 'Ri-kra-y Thngai Kam-naet'},
+            {name: 'Lao', text: 'ສຸກສັນວັນເກີດ', flag: '🇱🇦', pronounce: 'Sook-san Van-kerd'},
+            {name: 'Filipino/Tagalog', text: 'Maligayang Kaarawan', flag: '🇵🇭', pronounce: 'Ma-lee-ga-yang Ka-a-ra-wan'},
+            {name: 'Javanese', text: 'Sugeng Tanggal Lahir', flag: '🇮🇩', pronounce: 'Soo-geng Tan-gal La-heer'},
+            {name: 'Sundanese', text: 'Wilujeng Tepang Taun', flag: '🇮🇩', pronounce: 'Wee-loo-jeng Te-pang Ta-oon'},
+            {name: 'Malay', text: 'Selamat Hari Jadi', flag: '🇲🇾', pronounce: 'Se-la-mat Ha-ree Ja-dee'},
+            {name: 'Pashto', text: 'د زیږیدو ورځ مبارک', flag: '🇦🇫', pronounce: 'Da Zee-gay-do Wruz Moo-ba-rak'},
+            {name: 'Persian/Farsi', text: 'تولدت مبارک', flag: '🇮🇷', pronounce: 'Too-va-lad-at Moo-ba-rak'},
+            {name: 'Kurdish', text: 'Rojbûna te Pîroz be', flag: '🇮🇶', pronounce: 'Roj-boo-na teh Pee-roz beh'},
+            {name: 'Urdu', text: 'سالگرہ مبارک', flag: '🇵🇰', pronounce: 'Sal-gir-a Moo-ba-rak'},
+            {name: 'Punjabi', text: 'ਜਨਮਦਿਨ ਮੁਬਾਰਕ', flag: '🇮🇳', pronounce: 'Janam-din Mubarak'},
+            {name: 'Gujarati', text: 'જન્મદિવસ ની શુભકામનાઓ', flag: '🇮🇳', pronounce: 'Janam-di-vas Nee Shubh-kaam-nao'},
+            {name: 'Marathi', text: 'वाढदिवसाच्या शुभेच्छा', flag: '🇮🇳', pronounce: 'Vadh-di-va-sach-ya Shubh-eech-cha'},
+            {name: 'Odia', text: 'ଜନ୍ମଦିନର ଅଭିନନ୍ଦନ', flag: '🇮🇳', pronounce: 'Janam-di-nar Abhi-nan-dan'},
+            {name: 'Assamese', text: 'জন্মদিনৰ শুভেচ্ছা', flag: '🇮🇳', pronounce: 'Jon-no-din-or Hoo-bhe-sa'},
+            {name: 'Konkani', text: 'वाढदिसाची शुभेच्छा', flag: '🇮🇳', pronounce: 'Vadh-di-sa-chee Shubh-eech-cha'},
+            {name: 'Sanskrit', text: 'जन्मदिनशुभेच्छाः', flag: '🇮🇳', pronounce: 'Jan-ma-di-na-shubh-eech-cha-ha'},
+            {name: 'Klingon', text: 'qoS luq', flag: '🪐', pronounce: 'Kosh Look'},
+            {name: 'Elvish (Sindarin)', text: 'Edin veren', flag: '🧝', pronounce: 'Eh-deen Veh-ren'},
+            {name: 'Binary', text: '01001000 01100001 01110000 01110000 01111001 00100000 01000010 01101001 01110010 01110100 01101000 01100100 01100001 01111001', flag: '💻', pronounce: 'Read as 1s and 0s'},
+            {name: 'Morse Code', text: '.... .- .--. .--. -.-- / -... .. .-. - .... -.. .- -.--', flag: '📡', pronounce: 'Dit-dah patterns'},
+            {name: 'Pig Latin', text: 'Appyhay Irthdaybay', flag: '🐷', pronounce: 'Ap-pee Hurth-day-bay'},
+            {name: 'Minion', text: 'Poopaye!', flag: '🍌', pronounce: 'Poo-pie-yay'},
+            {name: 'Emoji', text: '🎂🎉🎁🎈🕯️', flag: '😊', pronounce: 'Visual celebration!'},
+            {name: 'Sign Language', text: '👋🤙👆🎂', flag: '✋', pronounce: 'Hand gestures for celebration'},
+            {name: 'Pirate', text: 'Happy Birthday, ye scurvy dog!', flag: '🏴‍☠️', pronounce: 'Arrr, Hap-pee Burth-day!'},
+            {name: 'Yoda', text: 'Happy Birthday, may the Force be with you', flag: '👽', pronounce: 'A happy birthday, you shall have'},
+            {name: 'Shakespeare', text: 'Hark! A joyous natal day to thee!', flag: '🎭', pronounce: 'Old English style'},
+            {name: 'Emoji Story', text: '👶➡️👧➡️👩➡️🎂🎉', flag: '📖', pronounce: 'Life journey to birthday'},
+            {name: 'Mathematical', text: '∫(Joy)d(Life) = Happy Birthday', flag: '📐', pronounce: 'Integral of joy over life'},
+            {name: 'DNA', text: 'ATG-CGT-Happy-Birthday-TAA', flag: '🧬', pronounce: 'Genetic code celebration'},
+            {name: 'Chemical', text: 'H-A-P-P-Y-B-I-R-T-H-D-A-Y', flag: '⚗️', pronounce: 'Element symbols'},
+            {name: 'Musical Notes', text: '♪♫♪ Hap-py Birth-day to you ♪♫♪', flag: '🎵', pronounce: 'Sing it out loud!'},
+            {name: 'Barcode', text: '|||||||| |||| |||||||| ||||||', flag: '📊', pronounce: 'Scan for happiness'},
+            {name: 'ASCII Art', text: '(:-))', flag: '🎨', pronounce: 'Smiley face'},
+            {name: 'Hex Color', text: '#FFD700 #FF69B4 #00CED1', flag: '🎨', pronounce: 'Gold, HotPink, DarkTurquoise'}
+        ];
+
+        // Populate Languages
+        const langGrid = document.getElementById('langGrid');
+        languages.forEach(lang => {
+            const div = document.createElement('div');
+            div.className = 'lang-item';
+            div.innerHTML = `
+                <span class="lang-name">${lang.flag} ${lang.name}</span><br>
+                <strong>${lang.text}</strong><br>
+                <span class="lang-pronounce">${lang.pronounce}</span>
+            `;
+            langGrid.appendChild(div);
+        });
+
+        // Floating Hearts & Notes
+        function createFloating() {
+            const container = document.getElementById('floatingContainer');
+            const emojis = ['❤️', '🎵', '🎶', '💖', '💝', '🎂', '🎈', '✨', '🌟', '💫'];
+
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDelay = Math.random() * 10 + 's';
+                el.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+        createFloating();
+
+        // Music Controls - Manual Play Button
+        let musicPlaying = false;
+        const music = document.getElementById('bgMusic');
+
+        function toggleMusic() {
+            const playBtn = document.getElementById('playBtn');
+            const playIcon = document.getElementById('playIcon');
+            const playText = document.getElementById('playText');
+            const musicStatus = document.getElementById('musicStatus');
+
+            if (musicPlaying) {
+                music.pause();
+                playIcon.textContent = '▶️';
+                playText.textContent = 'Play Your Song';
+                playBtn.classList.remove('playing');
+                musicStatus.textContent = 'Paused - click to resume';
+            } else {
+                music.volume = 0.5;
+                music.play().then(() => {
+                    playIcon.textContent = '⏸️';
+                    playText.textContent = 'Pause Song';
+                    playBtn.classList.add('playing');
+                    musicStatus.textContent = 'Now playing your special song... 🎵';
+                }).catch(err => {
+                    alert('Could not play audio. The file might not be accessible.');
+                    console.error('Audio error:', err);
+                });
+            }
+            musicPlaying = !musicPlaying;
+        }
+
+        // Reconnect Button
+        function reconnect() {
+            const messages = [
+                "💬 Maybe it's time to break the silence...",
+                "🤔 6 months is a long time for someone worth remembering",
+                "📱 A simple 'Hey' could mean a lot",
+                "✨ Some connections deserve a second chance"
+            ];
+            alert(messages[Math.floor(Math.random() * messages.length)] + "
+
+(The button works - your move!) 😉");
+        }
+    </script>
+</body>
+</html>
